@@ -1,172 +1,124 @@
-<h3>Blog Posts, Viewing Files, and HTML Encoding</h3>
+<%@ Page Language="C#"
+    AutoEventWireup="true" %>
 
-<p>This is a blog post about making blog posts.</p>
+<%@ Import Namespace="edu.neu.ccis.rasala" %>
+<%@ Import Namespace="System" %>
+<%@ Import Namespace="System.IO" %>
+<%@ Import Namespace="System.Collections.Generic" %>
+<%@ Import Namespace="System.Web.UI.WebControls" %>
 
-<p>Here are some important points:</p>
+<script runat="server">
 
-<ul>
-  <li>
-  Blog posts should be placed in the directory
-  <code>~/blog_entries</code>.
-  </li>
-  <li>
-  Blog posts should be <i>snippets</i> of HTML
-  that are placed in files with extension
-  <code>.htm</code>
-  </li>
-  <li>
-  The <i>snippets</i> of HTML will be gathered
-  by algorithms into a composite file that will
-  be served to the client.  Because of this, it
-  is important that the following tags
-  <b>not</b> be in the file:
-    <ul>
-      <li><code>&lt;!DOCTYPE html&gt;</code></li>
-      <li><code>&lt;html&gt;</code></li>
-      <li><code>&lt;head&gt;</code></li>
-      <li><code>&lt;body&gt;</code></li>
-    </ul>
-  The file really should consist only of a
-  <i>snippet</i>.
-  </li>
-</ul>
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        Blog blog = new Blog(this, BlogEntryURL.Text);
 
-<p>
-Blog posts may contain links and often should contain
-links to the content being discussed in the post.  As
-an example, here is a link to view the source code of
-this blog post:
+        int[][] list = blog.GetYearMonthCountList();
+
+        int n = list.Length;
+
+        if (!IsPostBack)
+        {
+            for (int i = (n - 1); i >= 0; i--)
+            {
+                ListItem listitem = new ListItem(FormatTriple(list[i]));
+                BlogSelection.Items.Add(listitem);
+            }
+        }
+
+        bool reverse = BlogSortCheckBox.Checked;
+        int selection = BlogSelection.SelectedIndex;
+
+        if (selection == 0)
+        {
+            BlogContent.Text = blog.GetBlog(reverse);
+        }
+        else if (selection == 1)
+        {
+            BlogContent.Text = blog.GetRecentBlog(reverse);
+        }
+        else
+        {
+            int index = n + 1 - selection;
+            int[] triple = list[index];
+
+            int year = triple[0];
+            int month = triple[1];
+
+            BlogContent.Text = blog.GetBlog(reverse, year, month);
+        }
+    }
+
+
+    public static string FormatTriple(int[] triple)
+    {
+        return String.Format("&nbsp;&nbsp;{0:0000}-{1:00}: {2}", triple[0], triple[1], triple[2]);
+    }
+    
+</script>
+
+<!DOCTYPE html PUBLIC
+    "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<!-- Adapted from blog code by Peter Douglass. -->
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title><%=ConfigurationManager.AppSettings["blogtitle"]%></title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css" />
+    <link rel="stylesheet" type="text/css" href="blog.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="blog_screen.css" />
+    <link rel="stylesheet" type="text/css" media="print" href="blog_print.css" />
+</head>
+<body>
+<form id="form1" runat="server">
+
+<div id="content">
+
+<div class="page_content">
+
+<p class="fs200 bold">
+<%=ConfigurationManager.AppSettings["blogtitle"]%>
 </p>
 
-<p>
-<b>View: </b>
-<a href="../fileview/default.aspx?~/blog_entries/blogposts.htm"
-    target="_blank">
-<code>~/blog_entries/blogposts.htm</code>
-</a>
+<asp:Label ID="BlogContent" runat="server" Text=""></asp:Label>
+
+</div>
+
+<div class="page_menu">
+
+<p class=" bold">
+<asp:CheckBox ID="BlogSortCheckBox" runat="server" 
+    Text="&nbsp;&nbsp;Reverse"
+    Checked="True"
+    AutoPostBack="True"/>
 </p>
 
-<hr />
-
-<p>
-It may sometimes be important to show HTML source code
-directly in a blog post.  To do this, one must be
-clever.  If you just drop the HTML source code in, the
-browser will process it just like any other HTML and
-you will see the result of the code and not its source.
+<p class="bold">
+Blogs:
 </p>
 
-<p>
-To view HTML source code, you must do two steps:
+<p class="bold">
+<asp:RadioButtonList ID="BlogSelection" runat="server"
+    RepeatColumns="1"
+    AutoPostBack="True">
+    <asp:ListItem runat="server" Text="&nbsp;&nbsp;All">
+    </asp:ListItem>
+    <asp:ListItem runat="server" Text="&nbsp;&nbsp;Recent" Selected="True">
+    </asp:ListItem>
+</asp:RadioButtonList>
 </p>
 
-<ul>
-  <li>
-  The HTML source must be <b>HTML encoded</b> so that
-  its angle brackets and other special characters are
-  represented in a way that will not trigger the
-  normal browser transformations.
-  </li>
-  <li>
-  The <b>HTML encoded</b> text must be inserted in a
-  block <code>&lt;pre&gt;&lt;/pre&gt;</code>.  This is
-  a <i>pre-formatted text block</i> that will preserve
-  the spacing and the line feeds correctly.
-  </li>
-</ul>
+</div>
 
-<p>
-You do <b>not</b> want to do <b>HTML encoding</b> by
-hand.  Instead, use the following tool:
-</p>
 
-<p>
-<a href="http://net4.ccs.neu.edu/home/rasala/utility/TextToHTML.aspx"
-    target="_blank">
-Text to HTML
-</a>
-</p>
+</div>
 
-<p>
-To use this tool, put the HTML source in the text box and
-then click the <b>HTML Encode Text</b> button.  Then select the
-converted source and copy/paste it into a
-<code>&lt;pre&gt;&lt;/pre&gt;</code> block in your file.
-</p>
+<asp:Label ID="BlogEntryURL" runat="server"
+    Text="../blog_entries" Visible="false">
+</asp:Label>
 
-<p>
-As an example, we insert below the first section of this blog
-post in HTML encoded form.
-</p>
-
-<hr />
-
-<pre>&lt;h3&gt;Blog Posts, Viewing Files, and HTML Encoding&lt;/h3&gt;
-
-&lt;p&gt;This is a blog post about making blog posts.&lt;/p&gt;
-
-&lt;p&gt;Here are some important points:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;
-  Blog posts should be placed in the directory
-  &lt;code&gt;~/blog_entries&lt;/code&gt;.
-  &lt;/li&gt;
-  &lt;li&gt;
-  Blog posts should be &lt;i&gt;snippets&lt;/i&gt; of HTML
-  that are placed in files with extension
-  &lt;code&gt;.htm&lt;/code&gt;
-  &lt;/li&gt;
-  &lt;li&gt;
-  The &lt;i&gt;snippets&lt;/i&gt; of HTML will be gathered
-  by algorithms into a composite file that will
-  be served to the client.  Because of this, it
-  is important that the following tags
-  &lt;b&gt;not&lt;/b&gt; be in the file:
-    &lt;ul&gt;
-      &lt;li&gt;&lt;code&gt;&amp;lt;!DOCTYPE html&amp;gt;&lt;/code&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;code&gt;&amp;lt;body&amp;gt;&lt;/code&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  The file really should consist only of a
-  &lt;i&gt;snippet&lt;/i&gt;.
-  &lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;
-Blog posts may contain links and often should contain
-links to the content being discussed in the post.  As
-an example, here is a link to view the source code of
-this blog post:
-&lt;/p&gt;
-
-&lt;p&gt;
-&lt;b&gt;View: &lt;/b&gt;
-&lt;a href=&quot;../fileview/default.aspx?~/blog_entries/blogposts.htm&quot;
-    target=&quot;_blank&quot;&gt;
-&lt;code&gt;~/blog_entries/blogposts.htm&lt;/code&gt;
-&lt;/a&gt;
-&lt;/p&gt;</pre>
-
-<hr />
-
-<p>
-Here is a summary of the conversions done by the
-<b>HTML encoding</b> process:
-</p>
-
-<ul>
-  <li>
-  The character <code>&lt;</code> converts to <code>&amp;lt;</code>
-  </li>
-  <li>
-  The character <code>&gt;</code> converts to <code>&amp;gt;</code>
-  </li>
-  <li>
-  The character <code>&amp;</code> converts to <code>&amp;amp;</code>
-  </li>
-  <li>
-  The character <code>&quot;</code> converts to <code>&amp;quot;</code>
-  </li>
-</ul>
+</form>
+</body>
+</html>
