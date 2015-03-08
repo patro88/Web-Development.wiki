@@ -1,74 +1,42 @@
-<h3>Week 1 Blog entry</h3>
+<h3>Week 6 Blog entry</h3>
 
 <p>
-    This week I started working on Web development with home page customization.
-    I did some HTML and CSS experiments and completed the home page modifications.
+    This week I worked on Node JS and Express JS. I also learnt to host applications on openshift.
 </p>
 
 <p>
-    I started off with basic form elements in HTML and some new HTML5 elements. <br />
-    <a href="../experiments/week01/week101.htm" target="_blank"> HTML5 form Elements </a><br />
-    <a href="../experiments/week01/week102.htm" target="_blank"> New HTML5 Elements </a>
-</p>    
-<p>
-    After that I did some interesting application in HTML like media tags,
-    plugins inside HTML and HTML APIs. in addition to HTML , I did basic CSS implementation, CSS animations (transition, transformation) and multiple columns in css.
-    <a href="../experiments/week01/week103.htm" target="_blank"> HTML5 Media Elements </a><br />
-    <a href="../experiments/week01/week104.htm" target="_blank"> HTML APIs --> Geo location </a><br />
-    <a href="../experiments/week01/week105.htm" target="_blank"> CSS Experimentss </a>
-</p>
-<p>
-    I learnt the basics of HTML and CSS in the starting week of the course. I hope to learn more exciting technologies in the coming weeks.
+    I began with the configurations and installing with Openshift. <br />
+    <a href="../experiments/week06/week601.html" target="_blank"> Exp 1 </a>.<br />
+    From teh second experiment , I have worked on node js and express gradually developing a simple application having crud applicatios.
+    Below are the experiments in order.
+    <a href="../experiments/week06/week602.html" target="_blank"> Exp 2 </a><br />
+    <a href="../experiments/week06/week603.html" target="_blank"> Exp 3 </a> <br />
+    <a href="../experiments/week06/week604.html" target="_blank"> Exp 4 </a><br />
+    <a href="../experiments/week06/week605.html" target="_blank"> Exp 5 </a>.<br/>
 
-
+    I learnt to develop a complete application during this week using Node JS and Express and hosted it on openshift.
 </p>
 
 
-<h3>Week 2 Blog entry</h3>
+<h3>Week 5 Blog entry</h3>
 
 <p>
-    This week I worked on the Bootstrap CSS. This is a very powerful framework which helps to render many CSS elements.
-    Bootstrap has global CSS settings. The fundamental HTML elements are styled and enhanced with extensible classes.
-    It also has an advanced grid system.
+    This week I worked on angular JS and Google's Book API.
 </p>
 
 <p>
-    Following is a list of Experiments I performed while exploring the Bootstrap framework. <br />
-    <a href="../experiments/week02/week201.htm" target="_blank"> Bootstrap Grid </a><br />
-    <a href="../experiments/week02/week202.htm" target="_blank"> Bootstrap Tables </a> <br />
-    <a href="../experiments/week02/week203.htm" target="_blank"> Bootstrap Forms </a><br />
-    <a href="../experiments/week02/week204.htm" target="_blank"> Bootstrap Buttons </a><br />
-    <a href="../experiments/week02/week205.htm" target="_blank"> Bootstrap Helper classes </a>
-</p>
-<p>
-    I have learned to exploit the CSS functionalities of Bootstrap. It will be very useful in decorating my web pages 
-    and making them standard across all devices.
-</p>
+    I started with normal searching of books in google's book api. Then explored the api more with different search options<br />
+    <a href="../experiments/week05/week501.html" target="_blank"> Exp 1 </a> and 
+    <a href="../experiments/week05/week502.html" target="_blank"> Exp 2 </a><br />
+    Then I started using the <code> ng-show </code> and <code>ng-route</code> directives to complete "A simple Book Application".
+    <a href="../experiments/week05/week503.html" target="_blank"> Exp 3 </a> and
+    <a href="../experiments/week05/week504.html" target="_blank"> Exp 4 </a><br />
+    Also, I did a small aniamtion experiment using angular js <a href="../experiments/week05/week503.html" target="_blank"> Exp 5 </a>.
 
-
-
-<h3>Week 3 Blog entry</h3>
-
-<p>
-    This week I worked on <strong>Jquery and Jquery UI</strong>.
-</p>
-
-<p>
-    First, I learned to write events, animations using basic javascript and Jquery.  <br />
-    <a href="../experiments/week03/week301.htm" target="_blank"> Jquery Events and Animations </a><br />
-    After this when I got a hang of jquery, I started modifying DOM elements like adding , removing elements dynamically and also adding contents into the existing elements.
-    <a href="../experiments/week03/week302.htm" target="_blank"> Modifying DOM </a> <br />
-    Then I learnedd an important feature , AJAx with Jquery. In this experiment I just tried to load a file from server and handle exceptions.
-    <a href="../experiments/week03/week303.htm" target="_blank"> Jquery and Ajax </a><br />
     <br />
-    After learning  Jquery, I tried to do some animations, interactions and effects using Jquery UI. This API has many functions which we can use directly in our websites.
-    Jquery UI <a href="../experiments/week03/week304.htm" target="_blank"> Interactions </a> and 
-    <a href="../experiments/week03/week305.htm" target="_blank"> Effects </a><br />
 
+    I learnt to develop a complete application during this week using angular JS.
 </p>
-
-
-
 <h3>Week 3 Blog entry</h3>
 
 <p>
@@ -93,44 +61,66 @@
     <a href="../experiments/week04/week405.htm" target="_blank"> Angular JS - Some new features </a><br />
     <br />
 </p>
-
-
-<h3>Week 5 Blog entry</h3>
+<h3>Week 3 Blog entry</h3>
 
 <p>
-    This week I worked on angular JS and Google's Book API.
+    This week I worked on <strong>Jquery and Jquery UI</strong>.
 </p>
 
 <p>
-    I started with normal searching of books in google's book api. Then explored the api more with different search options<br />
-    <a href="../experiments/week05/week501.html" target="_blank"> Exp 1 </a> and 
-    <a href="../experiments/week05/week502.html" target="_blank"> Exp 2 </a><br />
-    Then I started using the <code> ng-show </code> and <code>ng-route</code> directives to complete "A simple Book Application".
-    <a href="../experiments/week05/week503.html" target="_blank"> Exp 3 </a> and
-    <a href="../experiments/week05/week504.html" target="_blank"> Exp 4 </a><br />
-    Also, I did a small aniamtion experiment using angular js <a href="../experiments/week05/week503.html" target="_blank"> Exp 5 </a>.
-
+    First, I learned to write events, animations using basic javascript and Jquery.  <br />
+    <a href="../experiments/week03/week301.htm" target="_blank"> Jquery Events and Animations </a><br />
+    After this when I got a hang of jquery, I started modifying DOM elements like adding , removing elements dynamically and also adding contents into the existing elements.
+    <a href="../experiments/week03/week302.htm" target="_blank"> Modifying DOM </a> <br />
+    Then I learnedd an important feature , AJAx with Jquery. In this experiment I just tried to load a file from server and handle exceptions.
+    <a href="../experiments/week03/week303.htm" target="_blank"> Jquery and Ajax </a><br />
     <br />
+    After learning  Jquery, I tried to do some animations, interactions and effects using Jquery UI. This API has many functions which we can use directly in our websites.
+    Jquery UI <a href="../experiments/week03/week304.htm" target="_blank"> Interactions </a> and 
+    <a href="../experiments/week03/week305.htm" target="_blank"> Effects </a><br />
 
-    I learnt to develop a complete application during this week using angular JS.
 </p>
-
-
-<h3>Week 6 Blog entry</h3>
+<h3>Week 2 Blog entry</h3>
 
 <p>
-    This week I worked on Node JS and Express JS. I also learnt to host applications on openshift.
+    This week I worked on the Bootstrap CSS. This is a very powerful framework which helps to render many CSS elements.
+    Bootstrap has global CSS settings. The fundamental HTML elements are styled and enhanced with extensible classes.
+    It also has an advanced grid system.
 </p>
 
 <p>
-    I began with the configurations and installing with Openshift. <br />
-    <a href="../experiments/week06/week601.html" target="_blank"> Exp 1 </a>.<br />
-    From teh second experiment , I have worked on node js and express gradually developing a simple application having crud applicatios.
-    Below are the experiments in order.
-    <a href="../experiments/week06/week602.html" target="_blank"> Exp 2 </a><br />
-    <a href="../experiments/week06/week603.html" target="_blank"> Exp 3 </a> <br />
-    <a href="../experiments/week06/week604.html" target="_blank"> Exp 4 </a><br />
-    <a href="../experiments/week06/week605.html" target="_blank"> Exp 5 </a>.<br/>
+    Following is a list of Experiments I performed while exploring the Bootstrap framework. <br />
+    <a href="../experiments/week02/week201.htm" target="_blank"> Bootstrap Grid </a><br />
+    <a href="../experiments/week02/week202.htm" target="_blank"> Bootstrap Tables </a> <br />
+    <a href="../experiments/week02/week203.htm" target="_blank"> Bootstrap Forms </a><br />
+    <a href="../experiments/week02/week204.htm" target="_blank"> Bootstrap Buttons </a><br />
+    <a href="../experiments/week02/week205.htm" target="_blank"> Bootstrap Helper classes </a>
+</p>
+<p>
+    I have learned to exploit the CSS functionalities of Bootstrap. It will be very useful in decorating my web pages 
+    and making them standard across all devices.
+</p>
+<h3>Week 1 Blog entry</h3>
 
-    I learnt to develop a complete application during this week using Node JS and Express and hosted it on openshift.
+<p>
+    This week I started working on Web development with home page customization.
+    I did some HTML and CSS experiments and completed the home page modifications.
+</p>
+
+<p>
+    I started off with basic form elements in HTML and some new HTML5 elements. <br />
+    <a href="../experiments/week01/week101.htm" target="_blank"> HTML5 form Elements </a><br />
+    <a href="../experiments/week01/week102.htm" target="_blank"> New HTML5 Elements </a>
+</p>    
+<p>
+    After that I did some interesting application in HTML like media tags,
+    plugins inside HTML and HTML APIs. in addition to HTML , I did basic CSS implementation, CSS animations (transition, transformation) and multiple columns in css.
+    <a href="../experiments/week01/week103.htm" target="_blank"> HTML5 Media Elements </a><br />
+    <a href="../experiments/week01/week104.htm" target="_blank"> HTML APIs --> Geo location </a><br />
+    <a href="../experiments/week01/week105.htm" target="_blank"> CSS Experimentss </a>
+</p>
+<p>
+    I learnt the basics of HTML and CSS in the starting week of the course. I hope to learn more exciting technologies in the coming weeks.
+
+
 </p>
