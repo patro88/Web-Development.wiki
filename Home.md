@@ -1,124 +1,136 @@
-<%@ Page Language="C#"
-    AutoEventWireup="true" %>
+<h3>Week 1 Blog entry</h3>
 
-<%@ Import Namespace="edu.neu.ccis.rasala" %>
-<%@ Import Namespace="System" %>
-<%@ Import Namespace="System.IO" %>
-<%@ Import Namespace="System.Collections.Generic" %>
-<%@ Import Namespace="System.Web.UI.WebControls" %>
+<p>
+    This week I started working on Web development with home page customization.
+    I did some HTML and CSS experiments and completed the home page modifications.
+</p>
 
-<script runat="server">
-
-    protected void Page_Load(object sender, EventArgs e)
-    {
-        Blog blog = new Blog(this, BlogEntryURL.Text);
-
-        int[][] list = blog.GetYearMonthCountList();
-
-        int n = list.Length;
-
-        if (!IsPostBack)
-        {
-            for (int i = (n - 1); i >= 0; i--)
-            {
-                ListItem listitem = new ListItem(FormatTriple(list[i]));
-                BlogSelection.Items.Add(listitem);
-            }
-        }
-
-        bool reverse = BlogSortCheckBox.Checked;
-        int selection = BlogSelection.SelectedIndex;
-
-        if (selection == 0)
-        {
-            BlogContent.Text = blog.GetBlog(reverse);
-        }
-        else if (selection == 1)
-        {
-            BlogContent.Text = blog.GetRecentBlog(reverse);
-        }
-        else
-        {
-            int index = n + 1 - selection;
-            int[] triple = list[index];
-
-            int year = triple[0];
-            int month = triple[1];
-
-            BlogContent.Text = blog.GetBlog(reverse, year, month);
-        }
-    }
+<p>
+    I started off with basic form elements in HTML and some new HTML5 elements. <br />
+    <a href="../experiments/week01/week101.htm" target="_blank"> HTML5 form Elements </a><br />
+    <a href="../experiments/week01/week102.htm" target="_blank"> New HTML5 Elements </a>
+</p>    
+<p>
+    After that I did some interesting application in HTML like media tags,
+    plugins inside HTML and HTML APIs. in addition to HTML , I did basic CSS implementation, CSS animations (transition, transformation) and multiple columns in css.
+    <a href="../experiments/week01/week103.htm" target="_blank"> HTML5 Media Elements </a><br />
+    <a href="../experiments/week01/week104.htm" target="_blank"> HTML APIs --> Geo location </a><br />
+    <a href="../experiments/week01/week105.htm" target="_blank"> CSS Experimentss </a>
+</p>
+<p>
+    I learnt the basics of HTML and CSS in the starting week of the course. I hope to learn more exciting technologies in the coming weeks.
 
 
-    public static string FormatTriple(int[] triple)
-    {
-        return String.Format("&nbsp;&nbsp;{0:0000}-{1:00}: {2}", triple[0], triple[1], triple[2]);
-    }
+</p>
+
+
+<h3>Week 2 Blog entry</h3>
+
+<p>
+    This week I worked on the Bootstrap CSS. This is a very powerful framework which helps to render many CSS elements.
+    Bootstrap has global CSS settings. The fundamental HTML elements are styled and enhanced with extensible classes.
+    It also has an advanced grid system.
+</p>
+
+<p>
+    Following is a list of Experiments I performed while exploring the Bootstrap framework. <br />
+    <a href="../experiments/week02/week201.htm" target="_blank"> Bootstrap Grid </a><br />
+    <a href="../experiments/week02/week202.htm" target="_blank"> Bootstrap Tables </a> <br />
+    <a href="../experiments/week02/week203.htm" target="_blank"> Bootstrap Forms </a><br />
+    <a href="../experiments/week02/week204.htm" target="_blank"> Bootstrap Buttons </a><br />
+    <a href="../experiments/week02/week205.htm" target="_blank"> Bootstrap Helper classes </a>
+</p>
+<p>
+    I have learned to exploit the CSS functionalities of Bootstrap. It will be very useful in decorating my web pages 
+    and making them standard across all devices.
+</p>
+
+
+
+<h3>Week 3 Blog entry</h3>
+
+<p>
+    This week I worked on <strong>Jquery and Jquery UI</strong>.
+</p>
+
+<p>
+    First, I learned to write events, animations using basic javascript and Jquery.  <br />
+    <a href="../experiments/week03/week301.htm" target="_blank"> Jquery Events and Animations </a><br />
+    After this when I got a hang of jquery, I started modifying DOM elements like adding , removing elements dynamically and also adding contents into the existing elements.
+    <a href="../experiments/week03/week302.htm" target="_blank"> Modifying DOM </a> <br />
+    Then I learnedd an important feature , AJAx with Jquery. In this experiment I just tried to load a file from server and handle exceptions.
+    <a href="../experiments/week03/week303.htm" target="_blank"> Jquery and Ajax </a><br />
+    <br />
+    After learning  Jquery, I tried to do some animations, interactions and effects using Jquery UI. This API has many functions which we can use directly in our websites.
+    Jquery UI <a href="../experiments/week03/week304.htm" target="_blank"> Interactions </a> and 
+    <a href="../experiments/week03/week305.htm" target="_blank"> Effects </a><br />
+
+</p>
+
+
+
+<h3>Week 3 Blog entry</h3>
+
+<p>
+    This week I worked completely on <strong>Angular JS</strong>.
+</p>
+
+<p>
+    I started off with basic binding in angular JS. In the first experiment I show how first name and last names are bound to an input box.
+    I learned basic angular directives and expressions.  <br />
+    <a href="../experiments/week04/week401.htm" target="_blank"> Angular JS - Introduction </a><br />
+
+    The second experiment was just an extension of the first. In this, I tried to implement calculations on the scope parameters.
+    <a href="../experiments/week04/week402.htm" target="_blank"> Angular JS - Calculate App </a> <br />
+
+    The next two experiments are based on movie list as explained in the class. As the class experiments were very challenging, I tried to replicate them in my system.
     
-</script>
+    <a href="../experiments/week04/week403.htm" target="_blank"> Angular JS - Movies List </a> and 
+    <a href="../experiments/week04/week404.htm" target="_blank"> Angular JS - Movies List Extended </a><br />
 
-<!DOCTYPE html PUBLIC
-    "-//W3C//DTD XHTML 1.0 Transitional//EN"
-    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-
-<!-- Adapted from blog code by Peter Douglass. -->
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title><%=ConfigurationManager.AppSettings["blogtitle"]%></title>
-    <link rel="stylesheet" type="text/css" href="../css/style.css" />
-    <link rel="stylesheet" type="text/css" href="blog.css" />
-    <link rel="stylesheet" type="text/css" media="screen" href="blog_screen.css" />
-    <link rel="stylesheet" type="text/css" media="print" href="blog_print.css" />
-</head>
-<body>
-<form id="form1" runat="server">
-
-<div id="content">
-
-<div class="page_content">
-
-<p class="fs200 bold">
-<%=ConfigurationManager.AppSettings["blogtitle"]%>
+    For the last experiment, I tried to do some new experiments I learnt while reading about angular Js in different sites.
+    I tried one-time binding, and filtering.
+    <a href="../experiments/week04/week405.htm" target="_blank"> Angular JS - Some new features </a><br />
+    <br />
 </p>
 
-<asp:Label ID="BlogContent" runat="server" Text=""></asp:Label>
 
-</div>
+<h3>Week 5 Blog entry</h3>
 
-<div class="page_menu">
-
-<p class=" bold">
-<asp:CheckBox ID="BlogSortCheckBox" runat="server" 
-    Text="&nbsp;&nbsp;Reverse"
-    Checked="True"
-    AutoPostBack="True"/>
+<p>
+    This week I worked on angular JS and Google's Book API.
 </p>
 
-<p class="bold">
-Blogs:
+<p>
+    I started with normal searching of books in google's book api. Then explored the api more with different search options<br />
+    <a href="../experiments/week05/week501.html" target="_blank"> Exp 1 </a> and 
+    <a href="../experiments/week05/week502.html" target="_blank"> Exp 2 </a><br />
+    Then I started using the <code> ng-show </code> and <code>ng-route</code> directives to complete "A simple Book Application".
+    <a href="../experiments/week05/week503.html" target="_blank"> Exp 3 </a> and
+    <a href="../experiments/week05/week504.html" target="_blank"> Exp 4 </a><br />
+    Also, I did a small aniamtion experiment using angular js <a href="../experiments/week05/week503.html" target="_blank"> Exp 5 </a>.
+
+    <br />
+
+    I learnt to develop a complete application during this week using angular JS.
 </p>
 
-<p class="bold">
-<asp:RadioButtonList ID="BlogSelection" runat="server"
-    RepeatColumns="1"
-    AutoPostBack="True">
-    <asp:ListItem runat="server" Text="&nbsp;&nbsp;All">
-    </asp:ListItem>
-    <asp:ListItem runat="server" Text="&nbsp;&nbsp;Recent" Selected="True">
-    </asp:ListItem>
-</asp:RadioButtonList>
+
+<h3>Week 6 Blog entry</h3>
+
+<p>
+    This week I worked on Node JS and Express JS. I also learnt to host applications on openshift.
 </p>
 
-</div>
+<p>
+    I began with the configurations and installing with Openshift. <br />
+    <a href="../experiments/week06/week601.html" target="_blank"> Exp 1 </a>.<br />
+    From teh second experiment , I have worked on node js and express gradually developing a simple application having crud applicatios.
+    Below are the experiments in order.
+    <a href="../experiments/week06/week602.html" target="_blank"> Exp 2 </a><br />
+    <a href="../experiments/week06/week603.html" target="_blank"> Exp 3 </a> <br />
+    <a href="../experiments/week06/week604.html" target="_blank"> Exp 4 </a><br />
+    <a href="../experiments/week06/week605.html" target="_blank"> Exp 5 </a>.<br/>
 
-
-</div>
-
-<asp:Label ID="BlogEntryURL" runat="server"
-    Text="../blog_entries" Visible="false">
-</asp:Label>
-
-</form>
-</body>
-</html>
+    I learnt to develop a complete application during this week using Node JS and Express and hosted it on openshift.
+</p>
