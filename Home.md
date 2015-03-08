@@ -37,7 +37,7 @@
 
     I learnt to develop a complete application during this week using angular JS.
 </p>
-<h3>Week 3 Blog entry</h3>
+<h3>Week 4 Blog entry</h3>
 
 <p>
     This week I worked completely on <strong>Angular JS</strong>.
