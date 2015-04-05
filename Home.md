@@ -1,3 +1,60 @@
+<h3>Week 10 Blog entry</h3>
+
+<p>
+    This week I worked on login and aunthentication module. I developed successfully the login, sign up and the register pages.
+    I started off from the templates prepared in previous week and applied passport authentication on node.js on them.
+    This week was very good learning experience for me as I learned new ways to authenticate and store cookies.
+</p>
+
+<p>
+    
+    Followig are the list of experiments I performed this week
+    <a href="../experiments/week10/week1001.html" target="_blank"> Exp 1 </a>.<br />
+    <a href="../experiments/week10/week1002.html" target="_blank"> Exp 2 </a>.<br />
+    <a href="../experiments/week10/week1003.html" target="_blank"> Exp 3 </a>.<br />
+    <a href="../experiments/week10/week1004.html" target="_blank"> Exp 4 </a>.<br />
+    <a href="../experiments/week10/week1005.html" target="_blank"> Exp 5 </a>.<br />
+
+</p>
+
+<h3>Week 9 Blog entry</h3>
+
+<p>
+    This week I worked project's home page. I started with the carousal example page on bootstrap website.
+    I found som related images on the web and developed the home page.
+    I also included the sign in and register pages.
+</p>
+
+<p>
+    
+    Followig are the list of experiments I performed this week
+    <a href="../experiments/week09/week901.html" target="_blank"> Exp 1 </a>.<br />
+    <a href="../experiments/week09/week902.html" target="_blank"> Exp 2 </a>.<br />
+    <a href="../experiments/week09/week903.html" target="_blank"> Exp 3 </a>.<br />
+    <a href="../experiments/week09/week904.html" target="_blank"> Exp 4 </a>.<br />
+    <a href="../experiments/week09/week905.html" target="_blank"> Exp 5 </a>.<br />
+
+</p>
+
+
+<h3>Week 8 Blog entry</h3>
+
+<p>
+    This week I am staring to work on my project. I have decided to do a project related to courses where a student can store all information related to his courses at one place.
+    This is a widget type api where the user can bookmark sites, videos and other materials related to his course.
+</p>
+
+<p>
+    Followig are the lost of expoeriments I performed this week<br />
+    <a href="../experiments/week08/week801.html" target="_blank"> Exp 1 </a>.<br />
+    <a href="../experiments/week08/week802.html" target="_blank"> Exp 2 </a>.<br />
+    <a href="../experiments/week08/week803.html" target="_blank"> Exp 3 </a>.<br />
+    <a href="../experiments/week08/week804.html" target="_blank"> Exp 4 </a>.<br />
+    <a href="../experiments/week08/week805.html" target="_blank"> Exp 5 </a>.<br />
+</p>
+
+
+
 <h3>Week 7 Blog entry</h3>
 
 <p>
